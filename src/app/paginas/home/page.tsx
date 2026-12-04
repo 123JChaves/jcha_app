@@ -37,7 +37,7 @@ export default function HomeScreen() {
          StatusBar Transparente: Isso remove a tarja branca 
          e faz o preto do header subir até o topo total.
       */}
-      <StatusBar barStyle="light-content" translucent backgroundColor="transparent" />
+      <StatusBar barStyle="light-content" />
 
       <ScrollView contentContainerStyle={{ paddingBottom: 40 }} showsVerticalScrollIndicator={false}>
         
@@ -64,6 +64,10 @@ export default function HomeScreen() {
           <MenuButtons title="Plantões" icon="calendar-clock" onPress={() => navigation.navigate('MenuPlantoes')} />
           <MenuButtons title="Rotas" icon="map-marker-distance" onPress={() => navigation.navigate('MenuRotas')} />
           <MenuButtons title="WhatsApp" icon="whatsapp" onPress={() => navigation.navigate('ControleBot')} />
+          <MenuButtons title="Auditoria" icon="history" onPress={() => navigation.navigate('Auditoria')} />
+          <MenuButtons title="Escalas" icon="autorenew" onPress={() => navigation.navigate('EscalaRotativa')} />
+          <MenuButtons title="Responsáveis" icon="account-switch" onPress={() => navigation.navigate('Responsaveis')} />
+          <MenuButtons title="Corridas" icon="car-clock" onPress={() => navigation.navigate('Corridas')} />
         </View>
 
         <Text style={styles.footer}>Sistema Moove v2.0</Text>

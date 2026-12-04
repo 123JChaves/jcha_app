@@ -622,7 +622,7 @@ export default function DetalhePlantao() {
                                     {!!loading && <View style={{ marginVertical: 15 }}><ActivityIndicator size="large" color={AZUL_MOOVE} /></View>}
                                 </View>
                             }
-                            ListEmptyComponent={!loading ? <Text style={styles.empty}>Nenhum registro encontrado na escala.</Text> : null} 
+                            ListEmptyComponent={!loading ? <Text style={styles.empty}>Nenhum registro encontrado na escala.</Text> : undefined} 
                         />
                     ) : (
                         <FlatList 
@@ -653,7 +653,7 @@ export default function DetalhePlantao() {
                                     {!!loading && <View style={{ marginVertical: 15 }}><ActivityIndicator size="large" color={AZUL_MOOVE} /></View>}
                                 </View>
                             }
-                            ListEmptyComponent={!loading ? <Text style={styles.empty}>Nenhuma rota atribuída para este período.</Text> : null} 
+                            ListEmptyComponent={!loading ? <Text style={styles.empty}>Nenhuma rota atribuída para este período.</Text> : undefined} 
                         />
                     )}
                 </View>

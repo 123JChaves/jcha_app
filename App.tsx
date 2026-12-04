@@ -32,6 +32,10 @@ import ListarRotasTarde from './src/app/paginas/rotas/menu/rotas_tarde/page';
 import ListarRotasMadrugada from './src/app/paginas/rotas/menu/rotas_madrugada/page';
 import EditarRota from './src/app/paginas/rotas/[id]/editar/page';
 import ControleBot from './src/bot/page';
+import AuditoriaScreen from './src/app/paginas/auditoria/page';
+import EscalaRotativaScreen from './src/app/paginas/escala-rotativa/page';
+import ResponsaveisScreen from './src/app/paginas/responsaveis/page';
+import CorridasScreen from './src/app/paginas/corridas/page';
 import LoginScreen from './src/app/paginas/login/page';
 
 const Stack = createNativeStackNavigator();
@@ -99,6 +103,10 @@ function NavegacaoApp() {
 
           <Stack.Group>
             <Stack.Screen name="ControleBot" component={ControleBot} options={{ title: 'Controle do WhatsApp' }} />
+            <Stack.Screen name="Auditoria" component={AuditoriaScreen} options={{ title: 'Auditoria' }} />
+            <Stack.Screen name="EscalaRotativa" component={EscalaRotativaScreen} options={{ title: 'Sistemas de escala' }} />
+            <Stack.Screen name="Responsaveis" component={ResponsaveisScreen} options={{ title: 'Responsáveis do dia' }} />
+            <Stack.Screen name="Corridas" component={CorridasScreen} options={{ title: 'Corridas' }} />
           </Stack.Group>
         </>
       )}

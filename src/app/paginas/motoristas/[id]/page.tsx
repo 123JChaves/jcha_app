@@ -18,6 +18,9 @@ export default function DetalhesMotorista() {
   const [nome, setNome] = useState('');
   const [telefone, setTelefone] = useState('');
   const [ativo, setAtivo] = useState(true);
+  const [senhaApp, setSenhaApp] = useState('');
+  const [senhaDefinidaEm, setSenhaDefinidaEm] = useState<string | null>(null);
+  const [salvandoSenha, setSalvandoSenha] = useState(false);
 
   const AZUL_MOOVE = "#0056b3";
 
@@ -27,6 +30,7 @@ export default function DetalhesMotorista() {
         setNome(res.data.nome);
         setTelefone(res.data.telefoneWhatsApp);
         setAtivo(res.data.ativo);
+        setSenhaDefinidaEm((res.data as any).senhaAppDefinidaEm ?? null);
       })
       .catch(() => Alert.alert("Erro", "Não foi possível carregar os dados."))
       .finally(() => setLoading(false));
@@ -52,6 +56,25 @@ export default function DetalhesMotorista() {
       Alert.alert("Erro", "Falha ao atualizar motorista.");
     } finally {
       setSalvando(false);
+    }
+  };
+
+  // Senha do app dos motoristas: o motorista entra com o telefone do WhatsApp e esta senha.
+  const handleDefinirSenhaApp = async () => {
+    if (senhaApp.length < 6) {
+      Alert.alert("Atenção", "A senha do app precisa ter pelo menos 6 caracteres.");
+      return;
+    }
+    setSalvandoSenha(true);
+    try {
+      await instancia.put(`/motoristas/${id}/senha-app`, { senha: senhaApp });
+      setSenhaApp('');
+      setSenhaDefinidaEm(new Date().toISOString());
+      Alert.alert("Pronto", "Senha do app definida. Passe ao motorista o telefone e a senha.");
+    } catch (error: any) {
+      Alert.alert("Erro", error?.response?.data?.erro || error?.response?.data?.message || "Não foi possível definir a senha.");
+    } finally {
+      setSalvandoSenha(false);
     }
   };
 
@@ -108,6 +131,26 @@ export default function DetalhesMotorista() {
             <Text style={{ color: '#666', fontSize: 11, marginTop: 4 }}>Toque para alterar o status</Text>
           </TouchableOpacity>
 
+          <Text style={styles.label}>Senha do app dos motoristas</Text>
+          <Text style={styles.ajuda}>
+            {senhaDefinidaEm
+              ? `Definida em ${new Date(senhaDefinidaEm).toLocaleDateString('pt-BR')}. Digite outra para trocar.`
+              : 'Ainda sem senha: o motorista não consegue entrar no app.'}
+          </Text>
+          <View style={styles.linhaSenha}>
+            <TextInput
+              style={[styles.input, { flex: 1, marginBottom: 0 }]}
+              value={senhaApp}
+              onChangeText={setSenhaApp}
+              secureTextEntry
+              placeholder="Mínimo 6 caracteres"
+              placeholderTextColor="#999"
+            />
+            <TouchableOpacity style={[styles.botaoSenha, salvandoSenha && { opacity: 0.7 }]} onPress={handleDefinirSenhaApp} disabled={salvandoSenha}>
+              {salvandoSenha ? <ActivityIndicator color="#fff" /> : <Text style={styles.textoBotaoSenha}>DEFINIR</Text>}
+            </TouchableOpacity>
+          </View>
+
           <TouchableOpacity 
             style={[styles.botaoSalvar, salvando && { opacity: 0.7 }]} 
             onPress={handleSalvarEdicao} 
@@ -145,5 +188,9 @@ const styles = StyleSheet.create({
   botaoSalvar: { backgroundColor: '#0056b3', padding: 18, borderRadius: 15, alignItems: 'center', elevation: 2, shadowColor: '#000', shadowOffset: { width: 0, height: 2 }, shadowOpacity: 0.1, shadowRadius: 4 },
   textoBotao: { color: '#fff', fontWeight: 'bold', fontSize: 15, letterSpacing: 1 },
   botaoVoltar: { padding: 20, alignItems: 'center' },
+  ajuda: { color: '#666', fontSize: 12, marginBottom: 8 },
+  linhaSenha: { flexDirection: 'row', alignItems: 'center', gap: 10, marginBottom: 30 },
+  botaoSenha: { backgroundColor: '#1a1a1a', paddingVertical: 16, paddingHorizontal: 18, borderRadius: 12 },
+  textoBotaoSenha: { color: '#fff', fontWeight: 'bold', fontSize: 13 },
   textoVoltar: { color: '#999', fontWeight: '600', fontSize: 14 }
 });
